@@ -1,0 +1,28 @@
+{
+  "plan_id": "02-domain-models-and-batch-state",
+  "plan_revision": 2,
+  "reconciliation_outcome": "matched",
+  "timestamp": "2026-12-01T13:59:42.973186+00:00",
+  "scope_check": {
+    "clean_scope": true,
+    "expected_touches": [
+      "lib/models/video_item_model.dart",
+      "lib/models/export_options.dart",
+      "lib/models/batch_job_progress.dart",
+      "lib/services/save_location_repository.dart",
+      "lib/state/batch_editor_controller.dart",
+      "test/state/batch_editor_controller_test.dart"
+    ],
+    "actual_touches": [
+      "lib/services/save_location_repository.dart",
+      "lib/models/export_options.dart",
+      "lib/models/video_item_model.dart",
+      "lib/state/batch_editor_controller.dart",
+      "lib/models/batch_job_progress.dart",
+      "test/state/batch_editor_controller_test.dart"
+    ],
+    "unplanned_modifications": []
+  },
+  "stale_plans_triggered": [],
+  "action_required": "none"
+}
