@@ -1,0 +1,26 @@
+{
+  "plan_id": "05-bounded-player-pool-and-trim-controls",
+  "plan_revision": 1,
+  "reconciliation_outcome": "matched",
+  "timestamp": "2026-12-01T14:08:13.481942+00:00",
+  "scope_check": {
+    "clean_scope": true,
+    "expected_touches": [
+      "lib/services/video_player_pool.dart",
+      "lib/ui/widgets/live_overlay_preview.dart",
+      "lib/ui/widgets/trim_and_playhead_sliders.dart",
+      "lib/ui/widgets/video_preview_card.dart",
+      "test/ui/trim_and_playhead_sliders_test.dart"
+    ],
+    "actual_touches": [
+      "lib/ui/widgets/trim_and_playhead_sliders.dart",
+      "test/ui/trim_and_playhead_sliders_test.dart",
+      "lib/ui/widgets/live_overlay_preview.dart",
+      "lib/ui/widgets/video_preview_card.dart",
+      "lib/services/video_player_pool.dart"
+    ],
+    "unplanned_modifications": []
+  },
+  "stale_plans_triggered": [],
+  "action_required": "none"
+}
