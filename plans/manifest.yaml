@@ -1,0 +1,5 @@
+schema_version: "manifest.v1"
+project_name: "Baskeet - Batch Video Trimming and Labelling"
+generated_at: "2026-12-01T13:02:18.890653+00:00"
+target_commit: ""
+steps: []
