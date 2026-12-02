@@ -84,7 +84,7 @@ export class App extends Component {
 
     /** @type {TopBar} */
     this.topBarComponent = new TopBar({
-      title: "Material Dialogs",
+      title: "Baskeet",
       onMenuToggle: () => {
         this.toggleMobileDrawer();
       },

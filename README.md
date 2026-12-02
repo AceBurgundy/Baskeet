@@ -6,7 +6,7 @@ Built specifically for Flutter (`Windows` & `iOS 15.0+`), **Baskeet** eliminates
 
 ![Baskeet Minimalist App Icon](assets/icon/baskeet_icon.png)
 
-**Homepage & Documentation**: [Baskeet Documentation Portal](documentation/index.html)
+**Homepage & Documentation**: [Baskeet Documentation Portal (GitHub Pages)](https://aceburgundy.github.io/Baskeet-Batch-Video-Trimming-and-Labelling/)
 
 ## 📦 Requirements & Installation
 
@@ -93,11 +93,12 @@ For contributors, the codebase is modular and easy to navigate:
 * **`lib/services/`:** Media and I/O engines (`overlay_renderer.dart`, `ffmpeg_command_builder.dart`, `batch_export_service.dart`, `video_player_pool.dart`, `video_picker_service.dart`, `save_location_repository.dart`, `process_ffmpeg_backend.dart`, `ffmpeg_kit_backend.dart`).
 * **`lib/ui/`:** Workspace screen and widgets (`batch_editor_screen.dart`, `video_batch_row_card.dart`, `video_preview_card.dart`, `trim_and_playhead_sliders.dart`, `video_metadata_inputs.dart`, `live_overlay_preview.dart`, `export_progress_dialog.dart`).
 * **`installer/baskeet_setup.iss`:** Inno Setup 6 Windows installer script.
-* **`documentation/`:** Interactive Material Design 3 documentation portal generated with `/documentation-builder`.
+* **`docs/`:** Interactive Material Design 3 documentation portal generated with `/documentation-builder` and hosted on GitHub Pages.
 
 ## 🔗 Links & Repository
 
 * **Repository & Source Code**: [https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling](https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling)
+* **Live Documentation (GitHub Pages)**: [https://aceburgundy.github.io/Baskeet-Batch-Video-Trimming-and-Labelling/](https://aceburgundy.github.io/Baskeet-Batch-Video-Trimming-and-Labelling/)
 * **Releases & Windows Installer**: [https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling/releases](https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling/releases)
 
 ## 📜 License
