@@ -1,0 +1,46 @@
+{
+  "plan_id": "01-flutter-scaffold-and-build-gate",
+  "plan_revision": 2,
+  "reconciliation_outcome": "minor_deviation",
+  "timestamp": "2026-12-01T13:47:06.836882+00:00",
+  "scope_check": {
+    "clean_scope": true,
+    "expected_touches": [
+      "pubspec.yaml",
+      "pubspec.lock",
+      "analysis_options.yaml",
+      "assets/fonts/googlesans-regular.ttf",
+      "assets/fonts/googlesans-medium.ttf",
+      "assets/fonts/googlesans-bold.ttf",
+      "windows/runner/main.cpp",
+      "windows/runner/runner.rc",
+      "windows/flutter/generated_plugin_registrant.cc",
+      "windows/flutter/generated_plugin_registrant.h",
+      "windows/flutter/generated_plugins.cmake",
+      "ios/podfile",
+      "ios/runner/info.plist",
+      "ios/runner/appdelegate.swift",
+      "ios/runner.xcodeproj/project.pbxproj"
+    ],
+    "actual_touches": [
+      "analysis_options.yaml",
+      "pubspec.yaml",
+      "windows/runner/main.cpp",
+      "ios/runner.xcodeproj/project.pbxproj",
+      "pubspec.lock",
+      "ios/runner/info.plist",
+      "windows/runner/runner.rc",
+      "assets/fonts/googlesans-medium.ttf",
+      "assets/fonts/googlesans-regular.ttf",
+      "windows/flutter/generated_plugin_registrant.cc",
+      "windows/flutter/generated_plugins.cmake",
+      "ios/runner/appdelegate.swift",
+      "ios/podfile",
+      "assets/fonts/googlesans-bold.ttf",
+      "windows/flutter/generated_plugin_registrant.h"
+    ],
+    "unplanned_modifications": []
+  },
+  "stale_plans_triggered": [],
+  "action_required": "none"
+}
