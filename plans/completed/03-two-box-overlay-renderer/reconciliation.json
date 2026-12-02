@@ -1,0 +1,20 @@
+{
+  "plan_id": "03-two-box-overlay-renderer",
+  "plan_revision": 1,
+  "reconciliation_outcome": "matched",
+  "timestamp": "2026-12-01T13:59:44.599925+00:00",
+  "scope_check": {
+    "clean_scope": true,
+    "expected_touches": [
+      "lib/services/overlay_renderer.dart",
+      "test/services/overlay_renderer_test.dart"
+    ],
+    "actual_touches": [
+      "test/services/overlay_renderer_test.dart",
+      "lib/services/overlay_renderer.dart"
+    ],
+    "unplanned_modifications": []
+  },
+  "stale_plans_triggered": [],
+  "action_required": "none"
+}
