@@ -1,0 +1,20 @@
+{
+  "plan_id": "08-integration-verification-and-platform-polish",
+  "plan_revision": 1,
+  "reconciliation_outcome": "matched",
+  "timestamp": "2026-12-01T23:04:43.213597+00:00",
+  "scope_check": {
+    "clean_scope": true,
+    "expected_touches": [
+      "test/integration/end_to_end_pipeline_test.dart",
+      "readme.md"
+    ],
+    "actual_touches": [
+      "test/integration/end_to_end_pipeline_test.dart",
+      "readme.md"
+    ],
+    "unplanned_modifications": []
+  },
+  "stale_plans_triggered": [],
+  "action_required": "none"
+}
