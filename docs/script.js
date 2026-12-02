@@ -8,7 +8,7 @@ initializeTheme();
 initializeViewportScaling();
 
 // Resolve base path dynamically so relative assets & scripts load identically
-// on both localhost ("/") and GitHub Pages ("/Baskeet-Batch-Video-Trimming-and-Labelling/").
+// on both localhost ("/") and GitHub Pages ("/Baskeet/").
 const resolvedBasePath = new URL("./", import.meta.url).pathname;
 setBasePath(resolvedBasePath);
 

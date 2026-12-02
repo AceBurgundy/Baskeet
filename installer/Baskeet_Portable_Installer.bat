@@ -5,7 +5,7 @@ title Baskeet Portable Installer v1.0.0
 
 set "APP_VERSION=v1.0.0"
 set "ZIP_NAME=Baskeet_Portable_v1.0.0_win_x64.zip"
-set "DOWNLOAD_URL=https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling/releases/download/%APP_VERSION%/%ZIP_NAME%"
+set "DOWNLOAD_URL=https://github.com/AceBurgundy/Baskeet/releases/download/%APP_VERSION%/%ZIP_NAME%"
 set "TARGET_DIR="
 set "NO_LAUNCH=0"
 

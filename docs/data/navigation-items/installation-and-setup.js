@@ -57,7 +57,7 @@ window.DOCUMENTATION_ITEMS["data/navigation-items/installation-and-setup.js"] = 
           "block_type": "code_block",
           "header_label": "PowerShell • Clone & Run",
           "language_identifier": "powershell",
-          "code_content": "git clone https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling.git\ncd Baskeet-Batch-Video-Trimming-and-Labelling\nflutter pub get\nflutter run -d windows"
+          "code_content": "git clone https://github.com/AceBurgundy/Baskeet.git\ncd Baskeet\nflutter pub get\nflutter run -d windows"
         },
         {
           "heading_title": "Build Release Executable & Inno Setup Installer",

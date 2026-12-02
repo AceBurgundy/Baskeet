@@ -3,7 +3,7 @@
 #define MyAppShortName "Baskeet"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "AceBurgundy"
-#define MyAppURL "https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling"
+#define MyAppURL "https://github.com/AceBurgundy/Baskeet"
 #define MyAppExeName "baskeet.exe"
 
 [Setup]

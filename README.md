@@ -6,7 +6,7 @@ Built specifically for Flutter (`Windows` & `iOS 15.0+`), **Baskeet** eliminates
 
 ![Baskeet Minimalist App Icon](assets/icon/baskeet_icon.png)
 
-**Homepage & Documentation**: [Baskeet Documentation Portal (GitHub Pages)](https://aceburgundy.github.io/Baskeet-Batch-Video-Trimming-and-Labelling/)
+**Homepage & Documentation**: [Baskeet Documentation Portal (GitHub Pages)](https://aceburgundy.github.io/Baskeet/)
 
 ## 📦 Requirements & Installation
 
@@ -20,15 +20,15 @@ Before building from source, ensure your environment meets the minimum version c
 
 ### Option A: Windows Installer or Portable Archive (Recommended)
 
-Download from the [GitHub Releases](https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling/releases/tag/v1.0.0) page:
+Download from the [GitHub Releases](https://github.com/AceBurgundy/Baskeet/releases/tag/v1.0.0) page:
 * **Setup Installer:** `Baskeet_Setup_v1.0.0.exe` (Inno Setup wizard with Start Menu & optional Desktop shortcuts)
 * **Portable Archive:** `Baskeet_Portable_v1.0.0_win_x64.zip` (extract anywhere and run `baskeet.exe` directly — no installation required)
 
 ### Option B: Run or Build from Source
 
 ```powershell
-git clone https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling.git
-cd Baskeet-Batch-Video-Trimming-and-Labelling
+git clone https://github.com/AceBurgundy/Baskeet.git
+cd Baskeet
 flutter pub get
 flutter run -d windows
 ```
@@ -99,9 +99,9 @@ For contributors, the codebase is modular and easy to navigate:
 
 ## 🔗 Links & Repository
 
-* **Repository & Source Code**: [https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling](https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling)
-* **Live Documentation (GitHub Pages)**: [https://aceburgundy.github.io/Baskeet-Batch-Video-Trimming-and-Labelling/](https://aceburgundy.github.io/Baskeet-Batch-Video-Trimming-and-Labelling/)
-* **Releases & Windows Installer**: [https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling/releases](https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling/releases)
+* **Repository & Source Code**: [https://github.com/AceBurgundy/Baskeet](https://github.com/AceBurgundy/Baskeet)
+* **Live Documentation (GitHub Pages)**: [https://aceburgundy.github.io/Baskeet/](https://aceburgundy.github.io/Baskeet/)
+* **Releases & Windows Installer**: [https://github.com/AceBurgundy/Baskeet/releases](https://github.com/AceBurgundy/Baskeet/releases)
 
 ## 📜 License
 
