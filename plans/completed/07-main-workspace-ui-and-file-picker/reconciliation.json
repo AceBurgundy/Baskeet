@@ -1,0 +1,32 @@
+{
+  "plan_id": "07-main-workspace-ui-and-file-picker",
+  "plan_revision": 2,
+  "reconciliation_outcome": "matched",
+  "timestamp": "2026-12-01T22:45:01.891566+00:00",
+  "scope_check": {
+    "clean_scope": true,
+    "expected_touches": [
+      "lib/services/video_picker_service.dart",
+      "lib/ui/widgets/video_metadata_inputs.dart",
+      "lib/ui/widgets/video_batch_row_card.dart",
+      "lib/ui/widgets/export_progress_dialog.dart",
+      "lib/ui/screens/batch_editor_screen.dart",
+      "lib/app.dart",
+      "lib/main.dart",
+      "test/ui/batch_editor_screen_test.dart"
+    ],
+    "actual_touches": [
+      "lib/ui/widgets/video_batch_row_card.dart",
+      "lib/ui/widgets/video_metadata_inputs.dart",
+      "lib/services/video_picker_service.dart",
+      "lib/main.dart",
+      "lib/app.dart",
+      "lib/ui/widgets/export_progress_dialog.dart",
+      "lib/ui/screens/batch_editor_screen.dart",
+      "test/ui/batch_editor_screen_test.dart"
+    ],
+    "unplanned_modifications": []
+  },
+  "stale_plans_triggered": [],
+  "action_required": "none"
+}
