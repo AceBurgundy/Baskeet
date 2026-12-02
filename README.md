@@ -18,9 +18,11 @@ Before building from source, ensure your environment meets the minimum version c
 * **Visual Studio Build Tools 2022 (Windows):** Desktop C++ workload required for native Windows builds.
 * **Xcode (`>= 15.0`, macOS only):** Required for iOS signing and deployment.
 
-### Option A: Windows Installer (Recommended)
+### Option A: Windows Installer or Portable Archive (Recommended)
 
-Download and run the latest `Baskeet_Setup_v1.0.0.exe` installer from the [GitHub Releases](https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling/releases) page.
+Download from the [GitHub Releases](https://github.com/AceBurgundy/Baskeet-Batch-Video-Trimming-and-Labelling/releases/tag/v1.0.0) page:
+* **Setup Installer:** `Baskeet_Setup_v1.0.0.exe` (Inno Setup wizard with Start Menu & optional Desktop shortcuts)
+* **Portable Archive:** `Baskeet_Portable_v1.0.0_win_x64.zip` (extract anywhere and run `baskeet.exe` directly — no installation required)
 
 ### Option B: Run or Build from Source
 
