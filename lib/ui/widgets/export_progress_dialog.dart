@@ -115,11 +115,15 @@ class _ExportProgressDialogState extends State<ExportProgressDialog> {
           ),
         ),
         actions: [
-          TextButton.icon(
+          IconButton.filledTonal(
             key: const Key('cancel_export_button'),
+            tooltip: _isCancelling ? 'Cancelling...' : 'Cancel Export',
             onPressed: _isCancelling ? null : _handleCancelPressed,
-            icon: const Icon(Icons.cancel_outlined),
-            label: Text(_isCancelling ? 'Cancelling...' : 'Cancel'),
+            icon: Icon(
+              _isCancelling
+                  ? Icons.hourglass_top_rounded
+                  : Icons.cancel_outlined,
+            ),
           ),
         ],
       ),

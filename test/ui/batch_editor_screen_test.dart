@@ -232,6 +232,14 @@ void main() {
       expect(videoPickerCalls, equals(1));
       expect(controller.items.length, equals(2));
 
+      // Verify compact icon-only buttons with hover tooltips (zero TextButton / FilledButton / OutlinedButton).
+      expect(find.byType(TextButton), findsNothing);
+      expect(find.byType(OutlinedButton), findsNothing);
+      expect(find.byType(FilledButton), findsNothing);
+      expect(find.byTooltip('Add Videos'), findsOneWidget);
+      expect(find.byTooltip('Save'), findsOneWidget);
+      expect(find.byTooltip('Change Save Folder'), findsOneWidget);
+
       // 2. Initially Merge Videos is unchecked -> Index inputs are disabled and Create new copies is enabled.
       final firstId = controller.items.first.id;
       final secondId = controller.items[1].id;
@@ -406,11 +414,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(controller.createNewCopies, isFalse);
 
-      // Tap Save -> Overwrite confirmation dialog appears; Cancel aborts cleanly.
+      // Tap Save -> Overwrite confirmation dialog appears; Cancel icon button aborts cleanly.
       await tester.tap(find.byKey(const Key('save_button')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('overwrite_confirm_dialog')), findsOneWidget);
-      await tester.tap(find.text('Cancel'));
+      expect(find.byTooltip('Cancel'), findsOneWidget);
+      expect(find.byTooltip('Modify Originals'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('cancel_overwrite_button')));
       await tester.pumpAndSettle();
       expect(backend.commands, isEmpty);
 
@@ -493,9 +503,10 @@ void main() {
       }
 
       expect(find.byKey(const Key('cancel_export_button')), findsOneWidget);
+      expect(find.byTooltip('Cancel Export'), findsOneWidget);
       await tester.tap(find.byKey(const Key('cancel_export_button')));
       await tester.pump();
-      expect(find.text('Cancelling...'), findsOneWidget);
+      expect(find.byTooltip('Cancelling...'), findsOneWidget);
 
       await _pumpUntilExportCompletes(tester, controller);
       expect(find.textContaining('Export cancelled'), findsOneWidget);

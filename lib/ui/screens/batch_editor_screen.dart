@@ -284,9 +284,10 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
           title: const Text('Export Failed'),
           content: SingleChildScrollView(child: SelectableText(e.toString())),
           actions: [
-            TextButton(
+            IconButton.filledTonal(
+              tooltip: 'OK',
               onPressed: () => Navigator.of(ctx).pop(),
-              child: const Text('OK'),
+              icon: const Icon(Icons.check_rounded),
             ),
           ],
         ),
@@ -309,18 +310,21 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
           'You unchecked "Create new copies". This will permanently replace $count original video file${count == 1 ? '' : 's'} with the trimmed and labelled versions.\n\nDo you want to continue?',
         ),
         actions: [
-          TextButton(
+          IconButton(
+            key: const Key('cancel_overwrite_button'),
+            tooltip: 'Cancel',
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel'),
+            icon: const Icon(Icons.close_rounded),
           ),
-          FilledButton(
+          IconButton.filled(
             key: const Key('confirm_overwrite_button'),
-            style: FilledButton.styleFrom(
+            tooltip: 'Modify Originals',
+            style: IconButton.styleFrom(
               backgroundColor: Theme.of(ctx).colorScheme.error,
               foregroundColor: Theme.of(ctx).colorScheme.onError,
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Modify Originals'),
+            icon: const Icon(Icons.check_rounded),
           ),
         ],
       ),
@@ -389,7 +393,9 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
         ),
         actions: [
           if (Platform.isWindows && result.outputDirectory != null)
-            OutlinedButton.icon(
+            IconButton.outlined(
+              key: const Key('open_output_folder_button'),
+              tooltip: 'Open Folder',
               onPressed: () {
                 unawaited(
                   Process.run('explorer.exe', <String>[
@@ -397,13 +403,13 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
                   ]),
                 );
               },
-              icon: const Icon(Icons.folder_open_rounded, size: 18),
-              label: const Text('Open Folder'),
+              icon: const Icon(Icons.folder_open_rounded, size: 20),
             ),
-          FilledButton(
+          IconButton.filled(
             key: const Key('export_success_ok_button'),
+            tooltip: 'Done',
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Done'),
+            icon: const Icon(Icons.check_rounded, size: 20),
           ),
         ],
       ),
@@ -539,27 +545,29 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
                 ),
                 Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 10,
-                  runSpacing: 8,
+                  spacing: 6,
+                  runSpacing: 6,
                   children: [
-                    OutlinedButton.icon(
+                    IconButton.outlined(
                       key: const Key('add_videos_button'),
+                      tooltip: 'Add Videos',
+                      visualDensity: VisualDensity.compact,
                       onPressed: controller.isExporting
                           ? null
                           : () => _pickAndAddVideos(fromFilesOnIos: false),
-                      icon: const Icon(Icons.video_library_outlined, size: 18),
-                      label: const Text('Add Videos'),
+                      icon: const Icon(Icons.video_library_outlined, size: 20),
                     ),
                     if (Platform.isIOS)
-                      OutlinedButton.icon(
+                      IconButton.outlined(
                         key: const Key('pick_from_files_button'),
+                        tooltip: 'Pick from Files',
+                        visualDensity: VisualDensity.compact,
                         onPressed: controller.isExporting
                             ? null
                             : () => _pickAndAddVideos(fromFilesOnIos: true),
-                        icon: const Icon(Icons.folder_copy_outlined, size: 18),
-                        label: const Text('Pick from Files'),
+                        icon: const Icon(Icons.folder_copy_outlined, size: 20),
                       ),
-                    // "Merge Videos" directly beside the "Save" button
+                    // "Merge Videos" directly beside the "Save" icon button
                     InkWell(
                       borderRadius: BorderRadius.circular(8),
                       onTap: controller.isExporting
@@ -592,17 +600,14 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
                         ),
                       ),
                     ),
-                    FilledButton.icon(
+                    IconButton.filled(
                       key: const Key('save_button'),
+                      tooltip: 'Save',
                       onPressed:
                           (controller.items.isEmpty || controller.isExporting)
                           ? null
                           : _onSavePressed,
-                      icon: const Icon(Icons.save_rounded, size: 19),
-                      label: const Text(
-                        'Save',
-                        style: TextStyle(fontWeight: FontWeight.w700),
-                      ),
+                      icon: const Icon(Icons.save_rounded, size: 20),
                     ),
                   ],
                 ),
@@ -683,16 +688,17 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
                         ),
                       ),
                     ),
-                    TextButton.icon(
+                    IconButton.filledTonal(
                       key: const Key('change_save_folder_button'),
+                      tooltip: 'Change Save Folder',
+                      visualDensity: VisualDensity.compact,
                       onPressed: controller.isExporting
                           ? null
                           : _onChangeSaveFolderPressed,
                       icon: const Icon(
                         Icons.drive_file_move_outline,
-                        size: 17,
+                        size: 19,
                       ),
-                      label: const Text('Change Save Folder...'),
                     ),
                   ],
                 ),
@@ -733,11 +739,13 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            FilledButton.icon(
+            IconButton.filled(
               key: const Key('empty_state_pick_button'),
+              tooltip: 'Select Videos',
+              iconSize: 28,
+              padding: const EdgeInsets.all(14),
               onPressed: () => _pickAndAddVideos(fromFilesOnIos: false),
-              icon: const Icon(Icons.add_circle_outline_rounded),
-              label: const Text('Select Videos'),
+              icon: const Icon(Icons.video_call_rounded),
             ),
           ],
         ),
