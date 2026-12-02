@@ -1,0 +1,28 @@
+{
+  "plan_id": "04-ffmpeg-filtergraph-and-backend",
+  "plan_revision": 1,
+  "reconciliation_outcome": "matched",
+  "timestamp": "2026-12-01T22:59:12.897875+00:00",
+  "scope_check": {
+    "clean_scope": true,
+    "expected_touches": [
+      "lib/models/media_probe_info.dart",
+      "lib/services/ffmpeg_command_builder.dart",
+      "lib/services/video_processing_backend.dart",
+      "lib/services/ffmpeg_kit_backend.dart",
+      "lib/services/process_ffmpeg_backend.dart",
+      "test/services/ffmpeg_command_builder_test.dart"
+    ],
+    "actual_touches": [
+      "lib/services/ffmpeg_command_builder.dart",
+      "lib/services/process_ffmpeg_backend.dart",
+      "lib/services/video_processing_backend.dart",
+      "test/services/ffmpeg_command_builder_test.dart",
+      "lib/models/media_probe_info.dart",
+      "lib/services/ffmpeg_kit_backend.dart"
+    ],
+    "unplanned_modifications": []
+  },
+  "stale_plans_triggered": [],
+  "action_required": "none"
+}
