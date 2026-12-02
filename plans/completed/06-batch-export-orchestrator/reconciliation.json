@@ -1,0 +1,22 @@
+{
+  "plan_id": "06-batch-export-orchestrator",
+  "plan_revision": 2,
+  "reconciliation_outcome": "matched",
+  "timestamp": "2026-12-01T14:08:15.079202+00:00",
+  "scope_check": {
+    "clean_scope": true,
+    "expected_touches": [
+      "lib/services/ios_export_service.dart",
+      "lib/services/batch_export_service.dart",
+      "test/services/batch_export_service_test.dart"
+    ],
+    "actual_touches": [
+      "lib/services/batch_export_service.dart",
+      "test/services/batch_export_service_test.dart",
+      "lib/services/ios_export_service.dart"
+    ],
+    "unplanned_modifications": []
+  },
+  "stale_plans_triggered": [],
+  "action_required": "none"
+}
