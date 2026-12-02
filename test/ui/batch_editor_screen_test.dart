@@ -232,38 +232,47 @@ void main() {
       expect(videoPickerCalls, equals(1));
       expect(controller.items.length, equals(2));
 
-      // Verify compact icon-only buttons with hover tooltips (zero TextButton / FilledButton / OutlinedButton).
+      // Verify compact icon-only toolbar buttons with hover tooltips (zero TextButton / FilledButton / OutlinedButton / Checkbox).
       expect(find.byType(TextButton), findsNothing);
       expect(find.byType(OutlinedButton), findsNothing);
       expect(find.byType(FilledButton), findsNothing);
+      expect(find.byType(Checkbox), findsNothing);
       expect(find.byTooltip('Add Videos'), findsOneWidget);
-      expect(find.byTooltip('Save'), findsOneWidget);
-      expect(find.byTooltip('Change Save Folder'), findsOneWidget);
+      expect(find.byTooltip('Save New Copies'), findsOneWidget);
+      expect(
+        find.byTooltip('Change Save Folder (Choose on first Save)'),
+        findsOneWidget,
+      );
+      expect(
+        find.byTooltip('Merge Videos (OFF — Click to merge in sequence)'),
+        findsOneWidget,
+      );
 
-      // 2. Initially Merge Videos is unchecked -> Index inputs are disabled and Create new copies is enabled.
+      // 2. Initially Merge Videos is OFF -> Index inputs are disabled and Create new copies icon button is enabled.
       final firstId = controller.items.first.id;
       final secondId = controller.items[1].id;
       var seqField = tester.widget<TextField>(
         find.byKey(Key('sequence_index_input_$firstId')),
       );
-      var copiesCheckbox = tester.widget<Checkbox>(
+      var copiesBtn = tester.widget<IconButton>(
         find.byKey(const Key('create_new_copies_checkbox')),
       );
       expect(seqField.enabled, isFalse);
-      expect(copiesCheckbox.onChanged, isNotNull);
+      expect(copiesBtn.onPressed, isNotNull);
 
-      // 3. Toggling Merge Videos ON enables Index inputs and disables Create new copies!
+      // 3. Toggling Merge Videos ON enables Index inputs and disables Create new copies icon button!
       await tester.tap(find.byKey(const Key('merge_videos_checkbox')));
       await tester.pumpAndSettle();
 
       seqField = tester.widget<TextField>(
         find.byKey(Key('sequence_index_input_$firstId')),
       );
-      copiesCheckbox = tester.widget<Checkbox>(
+      copiesBtn = tester.widget<IconButton>(
         find.byKey(const Key('create_new_copies_checkbox')),
       );
       expect(seqField.enabled, isTrue);
-      expect(copiesCheckbox.onChanged, isNull);
+      expect(copiesBtn.onPressed, isNull);
+      expect(find.byTooltip('Save Merged Video'), findsOneWidget);
 
       // 3b. Duplicate sequence index in Merge mode blocks Save before prompting folder picker.
       await tester.enterText(

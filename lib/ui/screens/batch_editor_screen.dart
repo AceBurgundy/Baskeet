@@ -487,220 +487,195 @@ class _BatchEditorScreenState extends State<BatchEditorScreen> {
     BatchEditorController controller,
     ColorScheme colorScheme,
   ) {
-    final savedFolderDisplay =
-        controller.savedOutputDirectory ?? 'Choose folder on first Save';
+    final savedFolder = controller.savedOutputDirectory;
     final usesFolder = controller.options.usesOutputFolder;
+
+    final folderTooltip = usesFolder
+        ? (savedFolder != null
+              ? 'Change Save Folder\nCurrent: $savedFolder'
+              : 'Change Save Folder (Choose on first Save)')
+        : 'Change Save Folder (Currently modifying originals in place)';
+
+    final copiesTooltip = !controller.isCreateNewCopiesEnabled
+        ? (controller.mergeVideos
+              ? 'Create New Copies (Disabled while Merge Videos is ON)'
+              : 'Create New Copies (Locked ON for iOS picker copies)')
+        : (controller.createNewCopies
+              ? 'Create New Copies (ON — Click to modify old videos)'
+              : 'Modify Old Videos (Click to create new copies)');
+
+    final mergeTooltip = controller.mergeVideos
+        ? 'Merge Videos (ON — Click to save individually)'
+        : 'Merge Videos (OFF — Click to merge in sequence)';
+
+    final saveTooltip = controller.mergeVideos
+        ? 'Save Merged Video'
+        : (controller.createNewCopies
+              ? 'Save New Copies'
+              : 'Modify Original Videos');
 
     return Material(
       elevation: 2,
       color: colorScheme.surfaceContainerLow,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        child: Row(
           children: [
-            // Primary Top Bar: Title + Add Videos + "Merge Videos" right beside "Save"
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 12,
-              runSpacing: 8,
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.video_chat_rounded,
-                      color: colorScheme.primary,
-                      size: 24,
-                    ),
-                    const SizedBox(width: 8),
-                    const Text(
-                      'Baskeet',
-                      style: TextStyle(
-                        fontSize: 19,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colorScheme.secondaryContainer,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        '${controller.items.length} video${controller.items.length == 1 ? '' : 's'}',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: colorScheme.onSecondaryContainer,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    IconButton.outlined(
-                      key: const Key('add_videos_button'),
-                      tooltip: 'Add Videos',
-                      visualDensity: VisualDensity.compact,
-                      onPressed: controller.isExporting
-                          ? null
-                          : () => _pickAndAddVideos(fromFilesOnIos: false),
-                      icon: const Icon(Icons.video_library_outlined, size: 20),
-                    ),
-                    if (Platform.isIOS)
-                      IconButton.outlined(
-                        key: const Key('pick_from_files_button'),
-                        tooltip: 'Pick from Files',
-                        visualDensity: VisualDensity.compact,
-                        onPressed: controller.isExporting
-                            ? null
-                            : () => _pickAndAddVideos(fromFilesOnIos: true),
-                        icon: const Icon(Icons.folder_copy_outlined, size: 20),
-                      ),
-                    // "Merge Videos" directly beside the "Save" icon button
-                    InkWell(
-                      borderRadius: BorderRadius.circular(8),
-                      onTap: controller.isExporting
-                          ? null
-                          : () => controller.setMergeVideos(
-                              !controller.mergeVideos,
-                            ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Checkbox(
-                              key: const Key('merge_videos_checkbox'),
-                              value: controller.mergeVideos,
-                              onChanged: controller.isExporting
-                                  ? null
-                                  : (val) => controller.setMergeVideos(
-                                      val ?? false,
-                                    ),
-                            ),
-                            const Text(
-                              'Merge Videos',
-                              style: TextStyle(fontWeight: FontWeight.w600),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    IconButton.filled(
-                      key: const Key('save_button'),
-                      tooltip: 'Save',
-                      onPressed:
-                          (controller.items.isEmpty || controller.isExporting)
-                          ? null
-                          : _onSavePressed,
-                      icon: const Icon(Icons.save_rounded, size: 20),
-                    ),
-                  ],
-                ),
-              ],
+            Icon(
+              Icons.video_chat_rounded,
+              color: colorScheme.primary,
+              size: 22,
             ),
-            const SizedBox(height: 6),
-            const Divider(height: 1),
-            const SizedBox(height: 6),
-            // Secondary Bar Below: Individual "Create new copies" checkbox + Persistent Save Folder selector
-            Wrap(
-              alignment: WrapAlignment.spaceBetween,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 16,
-              runSpacing: 6,
-              children: [
-                Opacity(
-                  opacity: controller.isCreateNewCopiesEnabled ? 1.0 : 0.5,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Checkbox(
-                        key: const Key('create_new_copies_checkbox'),
-                        value: controller.createNewCopies,
-                        onChanged:
-                            (!controller.isExporting &&
-                                controller.isCreateNewCopiesEnabled)
-                            ? (val) =>
-                                  controller.setCreateNewCopies(val ?? true)
-                            : null,
-                      ),
-                      GestureDetector(
-                        onTap:
-                            (!controller.isExporting &&
-                                controller.isCreateNewCopiesEnabled)
-                            ? () => controller.setCreateNewCopies(
-                                !controller.createNewCopies,
-                              )
-                            : null,
-                        child: const Text(
-                          'Create new copies (uncheck to modify old videos)',
-                          style: TextStyle(fontSize: 13),
-                        ),
-                      ),
-                    ],
+            const SizedBox(width: 8),
+            const Text(
+              'Baskeet',
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(width: 8),
+            Tooltip(
+              message:
+                  '${controller.items.length} video${controller.items.length == 1 ? '' : 's'} loaded',
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                decoration: BoxDecoration(
+                  color: colorScheme.secondaryContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  '${controller.items.length}',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: colorScheme.onSecondaryContainer,
                   ),
                 ),
-                Wrap(
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    Icon(
-                      Icons.folder_outlined,
-                      size: 17,
-                      color: usesFolder
+              ),
+            ),
+            const Spacer(),
+            // All compact Icon-Only buttons with instant hover tooltips
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                IconButton.outlined(
+                  key: const Key('add_videos_button'),
+                  tooltip: 'Add Videos',
+                  visualDensity: VisualDensity.compact,
+                  onPressed: controller.isExporting
+                      ? null
+                      : () => _pickAndAddVideos(fromFilesOnIos: false),
+                  icon: const Icon(Icons.video_library_outlined, size: 19),
+                ),
+                if (Platform.isIOS)
+                  IconButton.outlined(
+                    key: const Key('pick_from_files_button'),
+                    tooltip: 'Pick from Files',
+                    visualDensity: VisualDensity.compact,
+                    onPressed: controller.isExporting
+                        ? null
+                        : () => _pickAndAddVideos(fromFilesOnIos: true),
+                    icon: const Icon(Icons.folder_copy_outlined, size: 19),
+                  ),
+                IconButton(
+                  key: const Key('change_save_folder_button'),
+                  tooltip: folderTooltip,
+                  visualDensity: VisualDensity.compact,
+                  isSelected: usesFolder && savedFolder != null,
+                  style: IconButton.styleFrom(
+                    backgroundColor: (usesFolder && savedFolder != null)
+                        ? colorScheme.secondaryContainer
+                        : null,
+                    foregroundColor: (usesFolder && savedFolder != null)
+                        ? colorScheme.onSecondaryContainer
+                        : colorScheme.onSurfaceVariant,
+                    side: BorderSide(
+                      color: colorScheme.outlineVariant.withValues(alpha: 0.7),
+                    ),
+                  ),
+                  onPressed: controller.isExporting
+                      ? null
+                      : _onChangeSaveFolderPressed,
+                  icon: Icon(
+                    (usesFolder && savedFolder != null)
+                        ? Icons.folder_rounded
+                        : Icons.drive_file_move_outline,
+                    size: 19,
+                  ),
+                ),
+                IconButton(
+                  key: const Key('create_new_copies_checkbox'),
+                  tooltip: copiesTooltip,
+                  visualDensity: VisualDensity.compact,
+                  isSelected: controller.createNewCopies,
+                  style: IconButton.styleFrom(
+                    backgroundColor:
+                        (controller.isCreateNewCopiesEnabled &&
+                            controller.createNewCopies)
+                        ? colorScheme.secondaryContainer
+                        : null,
+                    foregroundColor: controller.isCreateNewCopiesEnabled
+                        ? (controller.createNewCopies
+                              ? colorScheme.onSecondaryContainer
+                              : colorScheme.error)
+                        : colorScheme.onSurface.withValues(alpha: 0.35),
+                    side: BorderSide(
+                      color: controller.isCreateNewCopiesEnabled
+                          ? (controller.createNewCopies
+                                ? colorScheme.primary.withValues(alpha: 0.5)
+                                : colorScheme.error.withValues(alpha: 0.6))
+                          : colorScheme.outlineVariant.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  onPressed:
+                      (!controller.isExporting &&
+                          controller.isCreateNewCopiesEnabled)
+                      ? () => controller.setCreateNewCopies(
+                          !controller.createNewCopies,
+                        )
+                      : null,
+                  icon: Icon(
+                    controller.createNewCopies
+                        ? Icons.file_copy_rounded
+                        : Icons.edit_document,
+                    size: 19,
+                  ),
+                ),
+                // "Merge Videos" toggle icon directly beside "Save"
+                IconButton(
+                  key: const Key('merge_videos_checkbox'),
+                  tooltip: mergeTooltip,
+                  visualDensity: VisualDensity.compact,
+                  isSelected: controller.mergeVideos,
+                  style: IconButton.styleFrom(
+                    backgroundColor: controller.mergeVideos
+                        ? colorScheme.primaryContainer
+                        : null,
+                    foregroundColor: controller.mergeVideos
+                        ? colorScheme.onPrimaryContainer
+                        : colorScheme.onSurfaceVariant,
+                    side: BorderSide(
+                      color: controller.mergeVideos
                           ? colorScheme.primary
-                          : colorScheme.outline,
+                          : colorScheme.outlineVariant.withValues(alpha: 0.7),
                     ),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 360),
-                      child: Tooltip(
-                        message: usesFolder
-                            ? savedFolderDisplay
-                            : 'Modifying original videos in their existing folders',
-                        child: Text(
-                          usesFolder
-                              ? 'Save Folder: $savedFolderDisplay'
-                              : 'Save Mode: Modifying originals in place',
-                          key: const Key('saved_folder_label'),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            color: usesFolder
-                                ? colorScheme.onSurface
-                                : colorScheme.onSurfaceVariant,
-                          ),
+                  ),
+                  onPressed: controller.isExporting
+                      ? null
+                      : () => controller.setMergeVideos(
+                          !controller.mergeVideos,
                         ),
-                      ),
-                    ),
-                    IconButton.filledTonal(
-                      key: const Key('change_save_folder_button'),
-                      tooltip: 'Change Save Folder',
-                      visualDensity: VisualDensity.compact,
-                      onPressed: controller.isExporting
-                          ? null
-                          : _onChangeSaveFolderPressed,
-                      icon: const Icon(
-                        Icons.drive_file_move_outline,
-                        size: 19,
-                      ),
-                    ),
-                  ],
+                  icon: const Icon(Icons.call_merge_rounded, size: 19),
+                ),
+                IconButton.filled(
+                  key: const Key('save_button'),
+                  tooltip: saveTooltip,
+                  visualDensity: VisualDensity.compact,
+                  onPressed:
+                      (controller.items.isEmpty || controller.isExporting)
+                      ? null
+                      : _onSavePressed,
+                  icon: const Icon(Icons.save_rounded, size: 19),
                 ),
               ],
             ),

@@ -29,6 +29,20 @@ class BaskeetApp extends StatelessWidget {
       cardTheme: const CardThemeData(
         color: Color(0xFF1A1F24),
       ),
+      tooltipTheme: TooltipThemeData(
+        waitDuration: const Duration(milliseconds: 200),
+        showDuration: const Duration(seconds: 3),
+        textStyle: const TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w500,
+          color: Colors.white,
+        ),
+        decoration: BoxDecoration(
+          color: const Color(0xEE1F262D),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.white12),
+        ),
+      ),
     );
   }
 
